@@ -66,6 +66,19 @@ def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent():
             .comparer_combinaisons()
             .confirme_joueur_gagnant(["Marie Curie", "Margaret Hamilton"]))
 
+def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent_bis():
+    (CompareJoueursCombinaisonsCartesTest()
+            .ajouter_joueurs("Albert Einstein")
+            .ajouter_joueurs("Marie Curie")
+            .ajouter_joueurs("Allan Turing")
+            .ajouter_joueurs("Margaret Hamilton")
+            .ajouter_combinaison("Albert Einstein", Brelan(ValeurCarte.DAME, ValeurCarte.HUIT))
+            .ajouter_combinaison("Marie Curie", Brelan(ValeurCarte.DAME, ValeurCarte.HUIT))
+            .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.SIX, ValeurCarte.DAME))  
+            .ajouter_combinaison("Allan Turing", CarteHaute(ValeurCarte.ROI))                   
+            .comparer_combinaisons()
+            .confirme_joueur_gagnant(["Margaret Hamilton"]))
+
 class CompareJoueursCombinaisonsCartesTest():
     def __init__(self):
         self.joueurs_avec_combinaisons = {}
