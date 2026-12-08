@@ -23,6 +23,10 @@ class Table :
         troisieme_carte = self.piocher_plusieurs_cartes.piocher_une_carte()
         cartes_au_flop = [premiere_carte, deuxieme_carte, troisieme_carte]
         return cartes_au_flop
+
+    def retourner_carte_turn(self): 
+        carte_turn = self.piocher_plusieurs_cartes.piocher_une_carte()
+        return carte_turn
         
     def retourner_carte(self):
         carte_retournee = self.piocher_plusieurs_cartes.piocher_une_carte()

@@ -4,7 +4,7 @@ from table import Table
 from tests.fake_piocher_carte import FakePiocherCarte
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 
-def test_1():
+def test_flop_avec_4_joueurs_ou_cartes_retournees_aleatoires():
     (FlopTest(PiocherPlusieursCartes())
         .ajouter_joueur("Albert Einstein")
         .ajouter_joueur("Marie Curie")
@@ -28,7 +28,7 @@ def test_1():
         .verifier_joueur_a_cinq_cartes_a_sa_disposition("Allan Turing")
         .verifier_joueur_a_cinq_cartes_a_sa_disposition("Margaret Hamilton")) 
     
-def test_2():
+def test_flop_avec_4_joueurs_ou_cartes_retournees_deterministes():
     fake_cards = ["K♥","A♥", "Q♠", "8♠"]
     (FlopTest(FakePiocherCarte(fake_cards))
         .ajouter_joueur("Albert Einstein")

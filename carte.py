@@ -89,7 +89,7 @@ class Carte:
         elif "3" in str : 
             valeur_carte = ValeurCarte.TROIS
         elif "4" in str : 
-            valeur_carte = ValeurCarte.FOUR
+            valeur_carte = ValeurCarte.QUATRE
         elif "5" in str : 
             valeur_carte = ValeurCarte.CINQ
         elif "6" in str : 
