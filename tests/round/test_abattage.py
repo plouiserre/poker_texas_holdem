@@ -1,6 +1,8 @@
 from carte import Carte, ValeurCarte
+from combinaison.brelan import Brelan
 from combinaison.double_paire import DoublePaire
 from combinaison.full import Full
+from combinaison.paire import Paire
 from detecteur.carre_detecteur import CarreDetecteur
 from detecteur.brelan_detecteur import BrelanDetecteur
 from detecteur.carte_haute_detecteur import CarteHauteDetecteur
@@ -16,7 +18,7 @@ from round.abattage_phase import AbattagePhase
 from table.table import Table
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 
-def test_abattage_phase_avec_4_joueur():
+def test_abattage_phase_avec_4_joueurs_premier_round():
     (AbattageTest()
         .ajouter_joueur("Albert Einstein")
         .ajouter_joueur("Marie Curie")
@@ -34,6 +36,24 @@ def test_abattage_phase_avec_4_joueur():
         .valider_gagnant("Albert Einstein")
         .valider_combinaison_gagnante(Full(ValeurCarte.DAME, ValeurCarte.AS)))
 
+def test_abattage_phase_avec_4_joueurs_second_round():
+    (AbattageTest()
+        .ajouter_joueur("Albert Einstein")
+        .ajouter_joueur("Marie Curie")
+        .ajouter_joueur("Allan Turing")
+        .ajouter_joueur("Margaret Hamilton")
+        .ajouter_carte("Albert Einstein", ["A♠", "4♥","10♥" ,"6♦", "4♠", "Q♦", "Q♣"])
+        .ajouter_carte("Marie Curie", ["K♣", "3♠","10♥" ,"6♦", "4♠", "Q♦", "Q♣"])
+        .ajouter_carte("Allan Turing", ["Q♥", "2♣","10♥" ,"6♦", "4♠", "Q♦", "Q♣"])
+        .ajouter_carte("Margaret Hamilton", ["J♦", "A♦","10♥" ,"6♦", "4♠", "Q♦", "Q♣"])
+        .lancer_phase_abattage()
+        .valider_combinaison_gagnante(Brelan(ValeurCarte.DAME, ValeurCarte.DIX))
+        .verifier_combinaison_joueur("Albert Einstein", DoublePaire(ValeurCarte.DAME, ValeurCarte.QUATRE, ValeurCarte.AS))
+        .verifier_combinaison_joueur("Marie Curie", Paire(ValeurCarte.DAME,ValeurCarte.ROI))
+        .verifier_combinaison_joueur("Allan Turing", Brelan(ValeurCarte.DAME, ValeurCarte.DIX))
+        .verifier_combinaison_joueur("Margaret Hamilton", Paire(ValeurCarte.DAME,ValeurCarte.AS))
+        .valider_gagnant("Allan Turing"))
+        
 class AbattageTest:
     def __init__(self):
         piocher_plusieurs_cartes = PiocherPlusieursCartes()
