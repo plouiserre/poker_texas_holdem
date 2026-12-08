@@ -1,5 +1,5 @@
 from carte import Carte
-from table import Table
+from table.table import Table
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 from tests.fake_piocher_carte import FakePiocherCarte
 

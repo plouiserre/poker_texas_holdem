@@ -1,4 +1,5 @@
-from compare_meme_type_combinaison import CompareMemeTypeCombinaison
+from table.comparaison_resultat import ComparaisonResultat
+from table.compare_meme_type_combinaison import CompareMemeTypeCombinaison
 from gagnant import GAGNANT
 
 class CompareCombinaisons():
@@ -9,8 +10,8 @@ class CompareCombinaisons():
     def trouver_meilleurs_joueurs_avec_meilleure_combinaison(self):
         meilleure_combinaison = self.__trouver_meilleure_combinaison_parmi_celles_joueurs()
         meilleurs_joueurs = self.__trouver_joueurs_avec_meilleure_combinaison(meilleure_combinaison)
-        return meilleurs_joueurs
-
+        resultat = ComparaisonResultat.Create(meilleurs_joueurs, meilleure_combinaison)
+        return resultat
 
     def __trouver_meilleure_combinaison_parmi_celles_joueurs(self):
         meilleures_combinaisons = []

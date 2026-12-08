@@ -1,6 +1,6 @@
 from carte import Carte, CouleurCarte, ValeurCarte
 from round.flop_phase import FlopPhase
-from table import Table
+from table.table import Table
 from tests.fake_piocher_carte import FakePiocherCarte
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 

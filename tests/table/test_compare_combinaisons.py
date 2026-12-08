@@ -2,7 +2,7 @@ from carte import ValeurCarte
 from combinaison.brelan import Brelan
 from combinaison.carte_haute import CarteHaute
 from combinaison.full import Full
-from compare_combinaisons import CompareCombinaisons
+from table.compare_combinaisons import CompareCombinaisons
 
 def test_compare_albert_einstein_brelan_avec_marie_curie_full():
     (CompareJoueursCombinaisonsCartesTest()
@@ -94,17 +94,17 @@ class CompareJoueursCombinaisonsCartesTest():
 
     def comparer_combinaisons(self):
         compare_combinaison = CompareCombinaisons(self.joueurs_avec_combinaisons)
-        self.meilleurs_joueurs = compare_combinaison.trouver_meilleurs_joueurs_avec_meilleure_combinaison()
+        self.resultats = compare_combinaison.trouver_meilleurs_joueurs_avec_meilleure_combinaison()
         return self
 
     def confirme_joueur_gagnant(self, noms_joueurs_gagnants):
         if len(noms_joueurs_gagnants) == 1:
-            meilleur_joueur_confirme = noms_joueurs_gagnants[0] in self.meilleurs_joueurs
+            meilleur_joueur_confirme = noms_joueurs_gagnants[0] in self.resultats.gagnants
             assert(meilleur_joueur_confirme == True)
         else : 
             is_ok = True 
             for nom in noms_joueurs_gagnants : 
-                is_ok = nom in self.meilleurs_joueurs
+                is_ok = nom in self.resultats.gagnants
                 if is_ok == False : 
                     break
             assert(is_ok == True)
