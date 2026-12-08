@@ -2,7 +2,7 @@ from carte import ValeurCarte
 from combinaison.brelan import Brelan
 from combinaison.carte_haute import CarteHaute
 from combinaison.full import Full
-from compare_combinaisons import CompareCombinaisons
+from table.compare_combinaisons import CompareCombinaisons
 
 def test_compare_albert_einstein_brelan_avec_marie_curie_full():
     (CompareJoueursCombinaisonsCartesTest()

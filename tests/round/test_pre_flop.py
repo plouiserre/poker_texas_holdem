@@ -1,6 +1,6 @@
 from carte import Carte
 from round.pre_flop_phase import PreFlopPhase
-from table import Table
+from table.table import Table
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 from tests.fake_piocher_carte import FakePiocherCarte
 
