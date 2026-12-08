@@ -27,6 +27,10 @@ class Table :
     def retourner_carte_turn(self): 
         carte_turn = self.piocher_plusieurs_cartes.piocher_une_carte()
         return carte_turn
+
+    def retourner_carte_river(self): 
+        carte_river = self.piocher_plusieurs_cartes.piocher_une_carte()
+        return carte_river
         
     def retourner_carte(self):
         carte_retournee = self.piocher_plusieurs_cartes.piocher_une_carte()
