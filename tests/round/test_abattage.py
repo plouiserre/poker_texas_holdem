@@ -32,7 +32,7 @@ def test_abattage_phase_avec_4_joueur():
         .verifier_combinaison_joueur("Allan Turing", Full(ValeurCarte.AS, ValeurCarte.HUIT))
         .verifier_combinaison_joueur("Margaret Hamilton", DoublePaire(ValeurCarte.AS, ValeurCarte.DAME, ValeurCarte.VALET))
         .valider_gagnant("Albert Einstein")
-        .valider_combinaison_gagnante(Full(ValeurCarte.AS, ValeurCarte.DAME)))
+        .valider_combinaison_gagnante(Full(ValeurCarte.DAME, ValeurCarte.AS)))
 
 class AbattageTest:
     def __init__(self):
@@ -67,10 +67,13 @@ class AbattageTest:
         return self
 
     def verifier_combinaison_joueur(self, nom_joueur, combinaison):
+        assert(self.resultat_abattage.combinaison_par_joueur[nom_joueur] == combinaison)
         return self
 
     def valider_gagnant(self, nom_joueur):
+        assert(self.resultat_abattage.gagnants[0] == nom_joueur)
         return self
 
     def valider_combinaison_gagnante(self, combinaison_gagnante):
+        assert(self.resultat_abattage.meilleure_combinaison[0] == combinaison_gagnante)
         return self
