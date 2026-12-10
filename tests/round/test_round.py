@@ -7,7 +7,7 @@ from round.round import Round
 from tests.fake_piocher_carte import FakePiocherCarte
 from tirage.piocher_plusieurs_cartes import PiocherPlusieursCartes
 
-def test_1():
+def test_round_random_avec_quatre_joueurs():
     (RoundTest(PiocherPlusieursCartes())
         .ajouter_joueur("Albert Einstein")
         .ajouter_joueur("Marie Curie")
@@ -18,7 +18,7 @@ def test_1():
         .verifier_figure_presente()
         .verifier_combinaison_par_joueur_trouve())
 
-def test_2():
+def test_round_deterministes_avec_quatre_joueurs():
     fausses_cartes = ["A♠","K♣","Q♥","J♦","4♥","3♠","2♣","A♦","K♥","10♥","6♦", "4♠", "10♣","Q♦","7♥","Q♣"]
     (RoundTest(FakePiocherCarte(fausses_cartes))
             .ajouter_joueur("Albert Einstein")
