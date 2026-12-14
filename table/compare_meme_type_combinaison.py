@@ -114,9 +114,9 @@ class CompareMemeTypeCombinaison :
         elif DEUXIEME_COMBINAISON.valeur< PREMIERE_COMBINAISON.valeur: 
             return GAGNANT.PREMIERE_COMBINAISON
         elif PREMIERE_COMBINAISON.valeur== DEUXIEME_COMBINAISON.valeur: 
-            if PREMIERE_COMBINAISON.haute_valeur_reste_carte < DEUXIEME_COMBINAISON.haute_valeur_reste_carte : 
+            if PREMIERE_COMBINAISON.valeur_carte_hors_carre < DEUXIEME_COMBINAISON.valeur_carte_hors_carre : 
                 return GAGNANT.DEUXIEME_COMBINAISON 
-            elif DEUXIEME_COMBINAISON.haute_valeur_reste_carte < PREMIERE_COMBINAISON.haute_valeur_reste_carte :
+            elif DEUXIEME_COMBINAISON.valeur_carte_hors_carre < PREMIERE_COMBINAISON.valeur_carte_hors_carre :
                 return GAGNANT.PREMIERE_COMBINAISON
 
     def __compare_deux_combinaisons_avec_quinte_flush(self, PREMIERE_COMBINAISON : QuinteFlush, DEUXIEME_COMBINAISON : QuinteFlush):

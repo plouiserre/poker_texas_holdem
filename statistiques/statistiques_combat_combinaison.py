@@ -26,7 +26,7 @@ class StatistiquesCombatCombinaison :
 
     def __compter_combien_gagnants_chaque_combinaison(self): 
         for round_resultat in self.round_resultats : 
-            nom_combinaison = type(round_resultat.meilleure_combinaison).__name__
+            nom_combinaison = type(round_resultat.meilleure_combinaison[0]).__name__
             if (nom_combinaison in self.combinaisons_gagnantes) == False : 
                 self.combinaisons_gagnantes[nom_combinaison] = 0
             self.combinaisons_gagnantes[nom_combinaison] += 1 

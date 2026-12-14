@@ -17,8 +17,8 @@ class StatistiquesCombinaisonsGagnantes :
 
     def __compter_combinaison_joueur(self, joueur_combinaison, toutes_combinaisons):
         self.total_round += 1
-        combinaison_gagnante = joueur_combinaison.meilleure_combinaison
-        type_combinaison = type(combinaison_gagnante).__name__
+        combinaison_gagnantes = joueur_combinaison.meilleure_combinaison
+        type_combinaison = type(combinaison_gagnantes[0]).__name__
         if (type_combinaison in toutes_combinaisons) == False : 
             toutes_combinaisons[type_combinaison] = 0
         toutes_combinaisons[type_combinaison] += 1
