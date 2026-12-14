@@ -14,8 +14,10 @@ def convertir_round_resultats_chiffres(round_resultats_chiffres):
 
 def __retrouver_meilleure_combinaison(meilleure_combinaison_str):
     deux_premieres_lettres = meilleure_combinaison_str[0:2]
-    figure = retrouver_combinaison(deux_premieres_lettres, meilleure_combinaison_str[2:len(meilleure_combinaison_str)])
-    return figure
+    combinaisons = []
+    combinaison = retrouver_combinaison(deux_premieres_lettres, meilleure_combinaison_str[2:len(meilleure_combinaison_str)])
+    combinaisons.append(combinaison)
+    return combinaisons
 
 def __retrouver_toutes_combinaisons(combinaisons_chiffres):
     toutes_combinaisons_chiffres = combinaisons_chiffres.split("-")

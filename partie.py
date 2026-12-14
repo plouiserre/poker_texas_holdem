@@ -13,7 +13,7 @@ class Partie :
     def definit_nombre_round(self, nombre_round):
         self.nombre_round = nombre_round
 
-    def lancer_parties(self):
+    def lancer_la_partie(self):
         for _ in range(self.nombre_round):
             piocher_plusieurs_cartes = PiocherPlusieursCartes()
             round = Round(self.joueurs, piocher_plusieurs_cartes)

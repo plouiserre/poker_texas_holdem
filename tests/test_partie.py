@@ -1,6 +1,6 @@
 from partie import Partie
 
-def test_lancer_parties_avec_100_round():
+def test_lancer_la_partie_avec_100_round():
     (PartieTest()
      .ajouter_joueur("Albert Einstein")
      .ajouter_joueur("Marie Curie")
@@ -25,7 +25,7 @@ class PartieTest :
         return self
 
     def lancer_partie(self): 
-        self.partie_resultats = self.partie.lancer_parties()
+        self.partie_resultats = self.partie.lancer_la_partie()
         return self
 
     def confirmer_que_tous_les_rounds_ont_ete_lances(self): 
