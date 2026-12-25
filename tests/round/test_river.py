@@ -123,6 +123,8 @@ class RiverTest():
         for carte_flop in self.cartes_flop : 
             toutes_les_cartes.append(carte_flop)
         toutes_les_cartes.append(self.carte_turn)
+        toutes_les_cartes.append(self.river_phase.carte_brulee)
+        toutes_les_cartes.append(self.river_phase.carte_river)
         cartes_pioches_un_seul_exemplaire = set(toutes_les_cartes)
         assert (len(toutes_les_cartes) == len(cartes_pioches_un_seul_exemplaire))
         return self
