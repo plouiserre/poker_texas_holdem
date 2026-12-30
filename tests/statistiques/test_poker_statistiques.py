@@ -21,6 +21,20 @@ def test_calculer_statistiques_poker():
      .validate_percentage("WFS|PA:0.4_BR:0.2_QF:0.2_FU:0.2")
      .validate_percentage("VFF|CH:0.0_PA:0.4_BR:0.5_FU:1.0_QF:1.0"))
 
+def test_calculer_statistiques_poker_with_two_equalities():
+    (StatistiquesTest()
+     .ajouter_joueurs(["Albert Einstein", "Marie Curie", "Allan Turing", "Margaret Hamilton"])
+     .ajouter_round_resultat("PAAR_AE:PARD-MC:CHR-AT:PAAR-MH:CHR_W:AT")
+     .ajouter_round_resultat("BRDR_AE:PARA-MC:BRDR-AT:PAAR-MH:BRDR_W:MC-MH")
+     .ajouter_round_resultat("PARA_AE:PARA-MC:PADR-AT:CHA-MH:CHR_W:AE")     
+     .ajouter_round_resultat("QF7S_AE:QF7S-MC:BRDR-AT:PAAR-MH:QF7S_W:AE-MH")     
+     .ajouter_round_resultat("FURA_AE:FUAR-MC:PARA-AT:FURA-MH:PARA_W:AT")
+     .calculer_pourcentages()
+     .validate_percentage("PRS|PA:0.45_CH:0.2_BR:0.15_QF:0.1_FU:0.1")
+     .validate_percentage("WNS|AE:0.3_MC:0.1_AT:0.4_MH:0.2")
+     .validate_percentage("WFS|PA:0.4_BR:0.2_QF:0.2_FU:0.2")
+     .validate_percentage("VFF|CH:0.0_PA:0.4_BR:0.5_FU:1.0_QF:1.0"))
+
 def test_calculer_poker_satistiques_after_10_games():
     (StatistiquesTest()
      .ajouter_joueurs(["Albert Einstein", "Marie Curie", "Allan Turing", "Margaret Hamilton"])

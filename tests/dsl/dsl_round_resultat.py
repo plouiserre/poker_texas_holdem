@@ -7,7 +7,7 @@ def convertir_round_resultats_chiffres(round_resultats_chiffres):
         tous_les_resultats_chiffres = round_resultats_chiffres.split("_")
         meilleure_combinaison = __retrouver_meilleure_combinaison(tous_les_resultats_chiffres[0])
         combinaisons = __retrouver_toutes_combinaisons(tous_les_resultats_chiffres[1])
-        gagnants = [__retrouver_gagnants(tous_les_resultats_chiffres[2])]
+        gagnants = __retrouver_gagnants(tous_les_resultats_chiffres[2])
         resultat_comparaison = ComparaisonResultat.Creer(gagnants, meilleure_combinaison)
         round_resultat = RoundResultat.create_round_resultat(resultat_comparaison, combinaisons)
         return round_resultat
@@ -30,6 +30,10 @@ def __retrouver_toutes_combinaisons(combinaisons_chiffres):
     return combinaisons
 
 def __retrouver_gagnants(gagnants_lettre): 
-    joueur_premiere_lettre = gagnants_lettre.split(":")[1]
-    player_name = retrouver_joueur(joueur_premiere_lettre)
-    return player_name
+    players_name = []
+    initiales = gagnants_lettre.split(":")[1]    
+    joueurs_premiere_lettre = initiales.split("-")
+    for joueur_premiere_lettre in joueurs_premiere_lettre : 
+        player_name = retrouver_joueur(joueur_premiere_lettre)
+        players_name.append(player_name)
+    return players_name
