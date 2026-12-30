@@ -44,6 +44,6 @@ class CompareCombinaisons():
         for nom_joueur in self.combinaison_par_joueur : 
             combinaison = self.combinaison_par_joueur[nom_joueur] 
             for meilleure_combinaison in meilleures_combinaisons : 
-                if meilleure_combinaison == combinaison : 
+                if meilleure_combinaison == combinaison and nom_joueur not in meilleurs_joueurs: 
                     meilleurs_joueurs.append(nom_joueur)
         return meilleurs_joueurs
