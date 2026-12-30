@@ -15,12 +15,13 @@ class QuinteFlushDetecteur():
         self.couleur_carte = CouleurCarte.INDEFINI
         self.suite = None
         self.carte_mini = ValeurCarte.INDEFINI
+        self.valeur_entre_mini_maxi = 4
 
     def detecte_quinte_flush(self, combinaison: Iterator[Carte]):
         meme_couleur = True
         self.suite = self.quinte_detecteur.detecte_suite(combinaison)
         if self.suite != None : 
-            self.carte_mini = self.suite.valeur - 4
+            self.carte_mini = self.suite.valeur - self.valeur_entre_mini_maxi
             self.couleur_carte = self.__trouve_couleur_majoritaire(combinaison)
             toutes_cartes_dans_suite = self.__trouve_cartes_compatibles_avec_quinte_flush(combinaison)
             if toutes_cartes_dans_suite == None : 
@@ -40,7 +41,8 @@ class QuinteFlushDetecteur():
     def __trouve_cartes_compatibles_avec_quinte_flush(self, combinaison):
         toutes_cartes_dans_suite = []        
         for carte in combinaison : 
-            if carte.valeur >= self.carte_mini and carte.couleur == self.couleur_carte : 
+            difference_valeur = carte.valeur - self.carte_mini
+            if carte.valeur >= self.carte_mini and carte.couleur == self.couleur_carte and difference_valeur <= self.valeur_entre_mini_maxi : 
                 toutes_cartes_dans_suite.append(carte)
         if len(toutes_cartes_dans_suite) < 5 : 
             return None
@@ -74,7 +76,7 @@ class QuinteFlushDetecteur():
     def __determine_meme_couleur_is_ok_for_this_carte(self, suite_valeur, carte, couleur_carte):
         meme_couleur = True
         difference_carte_valeur = suite_valeur - carte.valeur
-        if difference_carte_valeur < 4 and difference_carte_valeur > 0 and carte.couleur != couleur_carte : 
+        if difference_carte_valeur < self.valeur_entre_mini_maxi and difference_carte_valeur > 0 and carte.couleur != couleur_carte : 
             meme_couleur = False
         return meme_couleur    
 
