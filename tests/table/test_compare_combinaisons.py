@@ -11,7 +11,8 @@ def test_compare_albert_einstein_brelan_avec_marie_curie_full():
         .ajouter_combinaison("Albert Einstein", Brelan(ValeurCarte.DAME, ValeurCarte.HUIT))
         .ajouter_combinaison("Marie Curie", Full(ValeurCarte.SIX, ValeurCarte.DAME))
         .comparer_combinaisons()
-        .confirme_joueur_gagnant(["Marie Curie"]))
+        .confirme_joueur_gagnant(["Marie Curie"])
+        .confirme_nombre_gagnant(1))
 
 def test_compare_allan_turing_carte_haute_avec_margaret_hamilton_full():
     (CompareJoueursCombinaisonsCartesTest()
@@ -20,7 +21,8 @@ def test_compare_allan_turing_carte_haute_avec_margaret_hamilton_full():
         .ajouter_combinaison("Allan Turing", CarteHaute(ValeurCarte.ROI))
         .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.DAME, ValeurCarte.SIX))
         .comparer_combinaisons()
-        .confirme_joueur_gagnant(["Margaret Hamilton"]))
+        .confirme_joueur_gagnant(["Margaret Hamilton"])
+        .confirme_nombre_gagnant(1))
 
 def test_compare_marie_curie_full_avec_margaret_hamilton_full():
     (CompareJoueursCombinaisonsCartesTest()
@@ -29,16 +31,18 @@ def test_compare_marie_curie_full_avec_margaret_hamilton_full():
         .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.DAME, ValeurCarte.SIX))
         .ajouter_combinaison("Marie Curie", Full(ValeurCarte.SIX, ValeurCarte.DAME))
         .comparer_combinaisons()
-        .confirme_joueur_gagnant(["Marie Curie"]))
+        .confirme_joueur_gagnant(["Marie Curie"])
+        .confirme_nombre_gagnant(1))
 
-def test_compare_marie_curie_full_avec_margaret_hamilton_full():
+def test_compare_marie_curie_full_avec_margaret_hamilton_full_egalite():
     (CompareJoueursCombinaisonsCartesTest()
         .ajouter_joueurs("Margaret Hamilton")
         .ajouter_joueurs("Marie Curie")
         .ajouter_combinaison("Marie Curie", Full(ValeurCarte.SIX, ValeurCarte.DAME))
         .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.SIX, ValeurCarte.DAME))
         .comparer_combinaisons()
-        .confirme_joueur_gagnant(["Marie Curie", "Margaret Hamilton"]))
+        .confirme_joueur_gagnant(["Marie Curie", "Margaret Hamilton"])
+        .confirme_nombre_gagnant(2))
 
 def test_compare_tous_les_joueurs_marie_curie_gagne():
     (CompareJoueursCombinaisonsCartesTest()
@@ -51,7 +55,8 @@ def test_compare_tous_les_joueurs_marie_curie_gagne():
             .ajouter_combinaison("Allan Turing", CarteHaute(ValeurCarte.ROI))
             .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.DAME, ValeurCarte.SIX))                    
             .comparer_combinaisons()
-            .confirme_joueur_gagnant(["Marie Curie"]))
+            .confirme_joueur_gagnant(["Marie Curie"])
+            .confirme_nombre_gagnant(1))
 
 def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent():
     (CompareJoueursCombinaisonsCartesTest()
@@ -64,9 +69,10 @@ def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent():
             .ajouter_combinaison("Allan Turing", CarteHaute(ValeurCarte.ROI))
             .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.SIX, ValeurCarte.DAME))                     
             .comparer_combinaisons()
-            .confirme_joueur_gagnant(["Marie Curie", "Margaret Hamilton"]))
+            .confirme_joueur_gagnant(["Marie Curie", "Margaret Hamilton"])
+            .confirme_nombre_gagnant(2))
 
-def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent_bis():
+def test_compare_tous_les_joueurs_margaret_hamilton_gagnent():
     (CompareJoueursCombinaisonsCartesTest()
             .ajouter_joueurs("Albert Einstein")
             .ajouter_joueurs("Marie Curie")
@@ -77,7 +83,8 @@ def test_compare_tous_les_joueurs_marie_curie_et_margaret_hamilton_gagnent_bis()
             .ajouter_combinaison("Margaret Hamilton", Full(ValeurCarte.SIX, ValeurCarte.DAME))  
             .ajouter_combinaison("Allan Turing", CarteHaute(ValeurCarte.ROI))                   
             .comparer_combinaisons()
-            .confirme_joueur_gagnant(["Margaret Hamilton"]))
+            .confirme_joueur_gagnant(["Margaret Hamilton"])            
+            .confirme_nombre_gagnant(1))
 
 class CompareJoueursCombinaisonsCartesTest():
     def __init__(self):
@@ -97,6 +104,10 @@ class CompareJoueursCombinaisonsCartesTest():
         self.resultats = compare_combinaison.trouver_meilleurs_joueurs_avec_meilleure_combinaison()
         return self
 
+    def confirme_nombre_gagnant(self, gagnant_a_valide):
+        assert(gagnant_a_valide == len(self.resultats.gagnants))
+        return self
+
     def confirme_joueur_gagnant(self, noms_joueurs_gagnants):
         if len(noms_joueurs_gagnants) == 1:
             meilleur_joueur_confirme = noms_joueurs_gagnants[0] in self.resultats.gagnants
@@ -108,3 +119,4 @@ class CompareJoueursCombinaisonsCartesTest():
                 if is_ok == False : 
                     break
             assert(is_ok == True)
+        return self
